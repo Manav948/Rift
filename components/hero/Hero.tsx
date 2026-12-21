@@ -1,5 +1,6 @@
 import Button from "@/components/Button";
 import ParticleRays from "@/components/ParticleRays";
+import Image from "next/image";
 
 export default function Hero() {
     return (
@@ -27,7 +28,7 @@ export default function Hero() {
                 />
             </div>
 
-            <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-12 pt-28 text-center sm:pt-32">
+            <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center pt-28 text-center sm:pt-32">
                 <h1 className="font-sans text-4xl font-bold leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
                     <span className="block">Your Wallpapers.</span>
                     <span className="mt-1 block bg-linear-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent sm:mt-2">
@@ -59,6 +60,19 @@ export default function Hero() {
                     <span className="mx-2 text-slate-600">·</span>
                     100% open source
                 </p>
+
+                <div className="relative mt-8 w-full max-w-[920px] sm:mt-12 lg:mt-14">
+                    <div className="pointer-events-none absolute inset-x-[12%] top-[18%] -z-10 h-1/2 rounded-full bg-cyan-400/10 blur-[90px]" />
+                    <Image
+                        src="/screen.png"
+                        alt="Three screens from the wallpaper customization app"
+                        width={1600}
+                        height={900}
+                        priority
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 920px"
+                        className="h-auto w-full object-contain drop-shadow-[0_28px_70px_rgba(0,0,0,0.55)]"
+                    />
+                </div>
             </div>
         </section>
     );
