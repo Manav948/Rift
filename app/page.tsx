@@ -1,6 +1,7 @@
 import Hero from "@/components/hero/Hero";
 import Navbar from "@/components/navbar/Navbar";
 import Comparison from "@/components/comparison/Comparison";
+import Features from "@/components/features/Features";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Comparison />
+      <Features />
     </main>
   );
 }

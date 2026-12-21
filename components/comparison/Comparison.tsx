@@ -10,8 +10,8 @@ const features = [
 export default function Comparison() {
     return (
         <section id="features" className="relative isolate overflow-hidden bg-[#070910] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-            <div className="pointer-events-none absolute -left-40 top-24 -z-10 size-[28rem] rounded-full bg-cyan-500/[0.07] blur-[120px]" />
-            <div className="pointer-events-none absolute -right-48 bottom-0 -z-10 size-[30rem] rounded-full bg-violet-500/[0.07] blur-[130px]" />
+            <div className="pointer-events-none absolute -left-40 top-24 -z-10 size-112 rounded-full bg-cyan-500/[0.07] blur-[120px]" />
+            <div className="pointer-events-none absolute -right-48 bottom-0 -z-10 size-120 rounded-full bg-violet-500/[0.07] blur-[130px]" />
             <div className="relative mx-auto max-w-6xl">
                 <div className="max-w-2xl">
                     <h2 className="mt-3 text-3xl font-bold leading-[1.05] tracking-[-0.045em] text-white sm:text-4xl lg:text-[3.15rem]">Your gallery. Your imagination. Your wallpaper.</h2>
@@ -20,11 +20,11 @@ export default function Comparison() {
 
                 <div className="mt-9 grid items-center gap-7 lg:mt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
                     <ComparisonSlider beforeSrc="/before.jpeg" afterSrc="/after.jpeg" beforeAlt="Original space and Pikachu wallpaper image" afterAlt="Finished depth wallpaper preview with a glass depth clock" />
-                    <ol className="comparison-timeline relative grid gap-2 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1 lg:gap-3 before:absolute before:bottom-5 before:left-[15px] before:top-5 before:w-px before:bg-gradient-to-b before:from-cyan-400/10 before:via-cyan-300/50 before:to-violet-400/10 sm:before:hidden lg:before:block">
-                        <span aria-hidden="true" className="comparison-timeline-glow pointer-events-none absolute left-[14px] top-0 z-0 hidden h-8 w-[3px] rounded-full bg-gradient-to-b from-transparent via-cyan-200 to-transparent shadow-[0_0_12px_3px_rgba(103,232,249,0.55)] lg:block" />
+                    <ol className="comparison-timeline relative grid gap-2 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1 lg:gap-3 before:absolute before:bottom-5 before:left-3.75 before:top-5 before:w-px before:bg-linear-to-b before:from-cyan-400/10 before:via-cyan-300/50 before:to-violet-400/10 sm:before:hidden lg:before:block">
+                        <span aria-hidden="true" className="comparison-timeline-glow pointer-events-none absolute left-3.5 top-0 z-0 hidden h-8 w-0.75 rounded-full bg-linear-to-b from-transparent via-cyan-200 to-transparent shadow-[0_0_12px_3px_rgba(103,232,249,0.55)] lg:block" />
                         {features.map((feature) => (
                             <li key={feature.number} className="group relative flex items-start gap-4 rounded-xl py-4 pl-1 pr-2 sm:pl-0 lg:py-5 lg:pl-0">
-                                <span className="relative z-10 mt-0.5 flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#070910] shadow-[0_0_20px_rgba(34,211,238,0.12)]">
+                                <span className="relative z-10 mt-0.5 flex size-7.5 shrink-0 items-center justify-center rounded-full bg-[#070910] shadow-[0_0_20px_rgba(34,211,238,0.12)]">
                                     <span className="size-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_2px_rgba(103,232,249,0.55)] transition duration-300 group-hover:scale-125 group-hover:shadow-[0_0_16px_4px_rgba(103,232,249,0.7)]" />
                                 </span>
                                 <div className="pt-0.5">
