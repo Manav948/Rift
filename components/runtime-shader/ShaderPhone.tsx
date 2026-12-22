@@ -29,31 +29,27 @@ export default function ShaderPhone() {
         const phone = phoneRef.current;
         if (!stage || !phone) return;
 
-        let revealed = false;
-        const reveal = () => {
-            if (revealed) return;
-            revealed = true;
-            gsap.to(phone, {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            gsap.set(phone, { yPercent: 0, autoAlpha: 1 });
+            return;
+        }
+
+        gsap.fromTo(
+            phone,
+            { yPercent: 115, autoAlpha: 0 },
+            {
                 yPercent: 0,
                 autoAlpha: 1,
                 duration: 1.2,
                 ease: "power3.out",
                 clearProps: "visibility",
-            });
-        };
-
-        gsap.set(phone, { yPercent: 115, autoAlpha: 0 });
-        ScrollTrigger.create({
-            trigger: stage,
-            start: "top 82%",
-            once: true,
-            onEnter: reveal,
-            onRefresh: (self) => {
-                if (self.progress > 0) reveal();
+                scrollTrigger: {
+                    trigger: stage,
+                    start: "top 82%",
+                    once: true,
+                },
             },
-        });
-        ScrollTrigger.refresh();
-        ScrollTrigger.update();
+        );
     }, { scope: stageRef });
 
     useEffect(() => {
@@ -82,39 +78,40 @@ export default function ShaderPhone() {
 
     return (
         <div ref={stageRef} className="relative w-fit">
-            <div ref={phoneRef} className="relative aspect-[9/17] w-[240px] opacity-0 overflow-hidden rounded-[40px] border-[7px] border-[#292a31] bg-[#101116] shadow-[0_28px_80px_rgba(0,0,0,0.6)] sm:w-[270px] lg:w-[320px]">
-            <PixelSwap
-                firstContent={
-                    <Image
-                        src={wallpaperFrames[swap.front]}
-                        alt="Rift depth wallpaper preview"
-                        fill
-                        sizes="(max-width: 768px) 240px, (max-width: 1024px) 270px, 320px"
-                        className="object-cover"
-                    />
-                }
-                secondContent={
-                    <Image
-                        src={wallpaperFrames[swap.back]}
-                        alt="Another Rift depth wallpaper preview"
-                        fill
-                        sizes="(max-width: 768px) 240px, (max-width: 1024px) 270px, 320px"
-                        className="object-cover"
-                    />
-                }
-                active={swap.active}
-                onComplete={advanceSwap}
-                trigger="none"
-                pattern="diagonal"
-                pixelSize={30}
-                pixelRadius={12}
-                pixelScale={0.12}
-                duration={900}
-                pixelDuration={620}
-                aspectRatio="9 / 17"
-                className="absolute inset-[7px] h-auto w-auto rounded-[32px]"
-            />
-            <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[3.5%] z-10 h-4 w-[34%] -translate-x-1/2 rounded-full bg-black shadow-inner sm:h-[18px]" />
+            <div ref={phoneRef} className="relative aspect-[9/18] w-[250px] opacity-0 overflow-hidden rounded-[42px] border-[7px] border-[#292a31] bg-[#0b0c10] shadow-[0_28px_80px_rgba(0,0,0,0.65)] sm:w-[276px] lg:w-[304px]">
+                <PixelSwap
+                    firstContent={
+                        <Image
+                            src={wallpaperFrames[swap.front]}
+                            alt="Rift depth wallpaper preview"
+                            fill
+                            sizes="(max-width: 640px) 250px, (max-width: 1024px) 276px, 304px"
+                            className="object-cover object-center"
+                        />
+                    }
+                    secondContent={
+                        <Image
+                            src={wallpaperFrames[swap.back]}
+                            alt="Another Rift depth wallpaper preview"
+                            fill
+                            sizes="(max-width: 640px) 250px, (max-width: 1024px) 276px, 304px"
+                            className="object-cover object-center"
+                        />
+                    }
+                    active={swap.active}
+                    onComplete={advanceSwap}
+                    trigger="none"
+                    pattern="diagonal"
+                    pixelSize={30}
+                    pixelRadius={12}
+                    pixelScale={0.12}
+                    duration={900}
+                    pixelDuration={620}
+                    aspectRatio="auto"
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+                    className="rounded-[35px]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[2.6%] z-10 h-[17px] w-[32%] -translate-x-1/2 rounded-full bg-black shadow-inner sm:h-[19px]" />
             </div>
         </div>
     );

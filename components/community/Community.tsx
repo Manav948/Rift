@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Stack from "@/components/Stack";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -92,8 +93,19 @@ export default function Community() {
         });
     }, { scope: sectionRef });
 
+    const mobileStackCards = showcases.map((item) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            key={item.image}
+            src={item.image}
+            alt={item.alt}
+            draggable={false}
+            className="h-full w-full object-cover"
+        />
+    ));
+
     return (
-        <section ref={sectionRef} id="community" className="overflow-hidden bg-[#08080b] px-1 pt-10 pb-[26px] text-[#f7f7fa] md:px-3 max-[560px]:px-4 max-[560px]:pt-9 max-[560px]:pb-7">
+        <section ref={sectionRef} id="community" className="overflow-hidden bg-[#08080b] px-1 pt-10 pb-[26px] text-[#f7f7fa] md:px-3 max-[560px]:px-4 max-[560px]:pt-9 max-[560px]:pb-10">
             <div className="mx-auto w-full max-w-[1120px]">
                 <div className="mb-[26px] flex items-end justify-between gap-6 max-[560px]:flex-col max-[560px]:items-start max-[560px]:gap-4">
                     <div>
@@ -102,10 +114,36 @@ export default function Community() {
                             Join the community, explore creative setups, share your wallpapers, and<br className="max-[560px]:hidden" />
                             discover what others are building with Rift.
                         </p>
-                    </div>  
+                    </div>
                 </div>
-                <div className="grid grid-cols-3 gap-[14px] max-[560px]:grid-cols-1 max-[560px]:gap-3">
+
+                {/* Desktop / Laptop 3-column grid */}
+                <div className="grid grid-cols-3 gap-[14px] max-[560px]:hidden">
                     {showcases.map((item) => <CommunityCard key={item.image} item={item} />)}
+                </div>
+
+                {/* Mobile interactive Stack animation */}
+                <div className="hidden max-[560px]:block">
+                    <div className="mx-auto aspect-[.65] w-[min(82vw,290px)] py-2">
+                        <Stack
+                            cards={mobileStackCards}
+                            layout="fan"
+                            visible={3}
+                            spread={0.45}
+                            depth={0.5}
+                            radius={18}
+                            frame={8}
+                            frameColor="#17171d"
+                            shadow={true}
+                            sendToBackOnClick={true}
+                            autoplay={true}
+                            autoplayDelay={3500}
+                            pauseOnHover={true}
+                        />
+                    </div>
+                    <p className="mt-4 text-center text-[11px] font-medium tracking-wide text-[#a4a2b2]/80">
+                        Swipe or tap to explore setups
+                    </p>
                 </div>
             </div>
         </section>
