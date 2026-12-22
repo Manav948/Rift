@@ -12,7 +12,7 @@ export default function SmoothScroll() {
         const lenis = new Lenis({
             autoRaf: false,
             anchors: true,
-            lerp: 0.085,
+            lerp: 0.050,
             respectReducedMotion: true,
         });
         const updateLenis = (time: number) => lenis.raf(time * 1000);

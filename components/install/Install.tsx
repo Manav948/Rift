@@ -10,7 +10,7 @@ export default function Install() {
                     experience yours.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-[14px] max-[600px]:gap-2.5">
-                    <a className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-full bg-white px-[23px] text-[13px] font-bold text-[#111114] no-underline transition hover:-translate-y-0.5 hover:bg-[#e5e5e5] max-[600px]:min-h-11 max-[600px]:px-[19px] max-[600px]:text-xs" href="#download-apk" aria-label="Download Rift APK">
+                    <a className="inline-flex min-h-[46px] items-center justify-center gap-[9px] rounded-full bg-white px-[23px] text-[13px] font-bold text-[#111114] no-underline transition hover:-translate-y-0.5 hover:bg-[#e5e5e5] max-[600px]:min-h-11 max-[600px]:px-[19px] max-[600px]:text-xs" href="https://github.com/dipesht16/Rift/releases/tag/v2.1.3" aria-label="Download Rift APK">
                         <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7m0 0 2.5-2.5M8 9.5 5.5 7M3 11v2h10v-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         Download APK
                     </a>

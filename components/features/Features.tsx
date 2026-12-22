@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -66,31 +66,77 @@ const middleCards = [
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Features() {
-    const phoneStage = useRef<HTMLDivElement>(null);
-    const phoneImage = useRef<HTMLImageElement>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const section = sectionRef.current;
+        const phoneStage = section?.querySelector<HTMLElement>(".feature-phone-stage");
+        const phoneImage = section?.querySelector<HTMLElement>(".feature-phone");
+        if (!phoneStage || !phoneImage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            gsap.to(phoneImage, {
+                yPercent: 0,
+                autoAlpha: 1,
+                duration: 1,
+                ease: "power3.out",
+            });
+            observer.disconnect();
+        }, { threshold: 0.25 });
+
+        observer.observe(phoneStage);
+        return () => observer.disconnect();
+    }, []);
 
     useGSAP(() => {
-        if (!phoneStage.current || !phoneImage.current) return;
+        const section = sectionRef.current;
+        if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        gsap.fromTo(phoneImage.current, { yPercent: 125, autoAlpha: 0 }, {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-                trigger: phoneStage.current,
-                start: "top 82%",
-                once: true,
-                invalidateOnRefresh: true,
-            },
+        const phoneImage = section.querySelector<HTMLElement>(".feature-phone");
+        if (phoneImage) gsap.set(phoneImage, { yPercent: 115, autoAlpha: 0 });
+
+        const heading = section.querySelector<HTMLElement>("[data-features-heading]");
+        if (heading) {
+            gsap.fromTo(heading,
+                { y: 34, autoAlpha: 0 },
+                {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 0.75,
+                    ease: "power3.out",
+                    scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+                },
+            );
+        }
+
+        section.querySelectorAll<HTMLElement>("[data-feature-card]").forEach((card) => {
+            const copy = card.querySelectorAll<HTMLElement>("[data-feature-copy]");
+            const timeline = gsap.timeline({
+                scrollTrigger: { trigger: card, start: "top 84%", once: true },
+            });
+
+            timeline.fromTo(card,
+                { y: 48, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.75, ease: "power3.out" },
+            );
+
+            if (copy.length) {
+                timeline.fromTo(copy,
+                    { y: 22, autoAlpha: 0 },
+                    { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.07, ease: "power2.out" },
+                    "-=0.35",
+                );
+            }
         });
-    }, { scope: phoneStage });
+
+    }, { scope: sectionRef });
     return (
-        <section id="guides" className="bg-[#0b0c10] px-5 pb-20 pt-10 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+        <section ref={sectionRef} id="guides" className="bg-[#0b0c10] px-5 pb-20 pt-10 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
             <div className="mx-auto max-w-6xl">
                 {/* Section Header */}
                 <div className="mb-8 max-w-xl sm:mb-10">
-                    <h2 className="mt-2.5 text-[2rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-[2.6rem] lg:text-[2.85rem]">
+                    <h2 data-features-heading className="mt-2.5 text-[2rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-[2.6rem] lg:text-[2.85rem]">
                         Every layer. Every
                         <br />
                         detail. Your control.
@@ -100,10 +146,10 @@ export default function Features() {
                 {/* Bento Grid */}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {/* Card 01 — Split Horizontal (spans 2 columns on desktop) */}
-                    <article className="group grid min-h-105 grid-cols-1 overflow-hidden rounded-[18px] bg-[#15161b] sm:grid-cols-[0.95fr_1.05fr] md:col-span-2">
+                    <article data-feature-card="large" className="group grid min-h-105 grid-cols-1 overflow-hidden rounded-[18px] bg-[#15161b] sm:grid-cols-[0.95fr_1.05fr] md:col-span-2">
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between bg-[#15161b] p-6 sm:p-7">
-                            <div>
+                            <div data-feature-copy>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     01 · 3D Liquid Glass Clocks
                                 </p>
@@ -116,7 +162,7 @@ export default function Features() {
                                     shimmer.
                                 </p>
                             </div>
-                            <p className="mt-8 text-[11px] font-semibold text-white">
+                            <p data-feature-copy className="mt-8 text-[11px] font-semibold text-white">
                                 Powered by Android 13+ AGSL.
                             </p>
                         </div>
@@ -131,7 +177,7 @@ export default function Features() {
                                 3D
                             </span>
 
-                            <div className="relative z-10">
+                            <div data-feature-copy className="relative z-10">
                                 <p className="text-[11px] font-semibold text-[#232b00]/75">
                                     Liquid glass that bends light
                                 </p>
@@ -181,7 +227,7 @@ export default function Features() {
                     </article>
 
                     {/* Card 02 — Top Blue Banner + Dark Bottom (right column on Row 1) */}
-                    <article className="group flex flex-col overflow-hidden rounded-[18px] bg-[#15161b]">
+                    <article data-feature-card="large" className="group flex flex-col overflow-hidden rounded-[18px] bg-[#15161b]">
                         {/* Top Blue Banner */}
                         <div className="relative min-h-42 overflow-hidden bg-linear-to-br from-[#1f62ff] via-[#1754ef] to-[#1142d4] p-6 pb-8">
                             <span
@@ -190,7 +236,7 @@ export default function Features() {
                             >
                                 AI
                             </span>
-                            <div className="relative z-10">
+                            <div data-feature-copy className="relative z-10">
                                 <p className="text-[10.5px] font-medium text-blue-100/80">
                                     your studio, on-device
                                 </p>
@@ -210,7 +256,7 @@ export default function Features() {
 
                         {/* Bottom Dark Area */}
                         <div className="flex flex-1 flex-col justify-between p-6">
-                            <div>
+                            <div data-feature-copy>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     02 · Build from any photo
                                 </p>
@@ -233,6 +279,7 @@ export default function Features() {
                     {middleCards.map((card) => (
                         <article
                             key={card.eyebrow}
+                            data-feature-card="small"
                             className="group flex flex-col overflow-hidden rounded-[18px] bg-[#15161b]"
                         >
                             {/* Top Colored Banner */}
@@ -246,7 +293,7 @@ export default function Features() {
                                     </span>
                                 )}
 
-                                <div className="relative z-10">
+                                <div data-feature-copy className="relative z-10">
                                     <p className={`text-[10.5px] font-medium ${card.bannerEyebrowClass}`}>
                                         {card.bannerEyebrow}
                                     </p>
@@ -291,7 +338,7 @@ export default function Features() {
 
                             {/* Bottom Dark Content */}
                             <div className="flex flex-1 flex-col justify-between p-6">
-                                <div>
+                                <div data-feature-copy>
                                     <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                         {card.eyebrow}
                                     </p>
@@ -307,10 +354,10 @@ export default function Features() {
                     ))}
 
                     {/* Card 06 — Full Width Horizontal Split */}
-                    <article className="group grid min-h-61.25 grid-cols-1 overflow-hidden rounded-[18px] bg-[#000000] md:col-span-2 md:grid-cols-[0.52fr_0.48fr] lg:col-span-3">
+                    <article data-feature-card="large" className="group grid min-h-61.25 grid-cols-1 overflow-hidden rounded-[18px] bg-[#000000] md:col-span-2 md:grid-cols-[0.52fr_0.48fr] lg:col-span-3">
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between p-6 sm:p-8">
-                            <div>
+                            <div data-feature-copy>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     06 · Preview live &amp; apply fast
                                 </p>
@@ -322,13 +369,13 @@ export default function Features() {
                                     Lock Screen, or both.
                                 </p>
                             </div>
-                            <p className="mt-8 text-[11px] font-semibold text-white">
+                            <p data-feature-copy className="mt-8 text-[11px] font-semibold text-white">
                                 One-tap application.
                             </p>
                         </div>
 
                         {/* Right Emerald Preview Panel */}
-                        <div ref={phoneStage} className="feature-phone-stage relative min-h-80 overflow-hidden sm:min-h-85">
+                        <div className="feature-phone-stage relative min-h-80 overflow-hidden sm:min-h-85">
                             <div className="absolute left-[4%] top-1/2 aspect-square w-[48%] -translate-y-1/2">
                                 <Image
                                     src="/feature.png"
@@ -339,7 +386,6 @@ export default function Features() {
                                 />
                             </div>
                             <Image
-                                ref={phoneImage}
                                 src="/feature-mobile.png"
                                 alt="Phone displaying a depth wallpaper with a sports car and glass clock"
                                 width={406}
