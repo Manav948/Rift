@@ -1,4 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 const middleCards = [
     {
@@ -60,7 +66,28 @@ const middleCards = [
     },
 ];
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 export default function Features() {
+    const phoneStage = useRef<HTMLDivElement>(null);
+    const phoneImage = useRef<HTMLImageElement>(null);
+
+    useGSAP(() => {
+        if (!phoneStage.current || !phoneImage.current) return;
+
+        gsap.fromTo(phoneImage.current, { yPercent: 125, autoAlpha: 0 }, {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: phoneStage.current,
+                start: "top 82%",
+                once: true,
+                invalidateOnRefresh: true,
+            },
+        });
+    }, { scope: phoneStage });
     return (
         <section id="guides" className="bg-[#0b0c10] px-5 pb-20 pt-10 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
             <div className="mx-auto max-w-6xl">
@@ -76,7 +103,7 @@ export default function Features() {
                 {/* Bento Grid */}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {/* Card 01 — Split Horizontal (spans 2 columns on desktop) */}
-                    <article className="group grid min-h-[420px] grid-cols-1 overflow-hidden rounded-[18px] bg-[#15161b] sm:grid-cols-[0.95fr_1.05fr] md:col-span-2">
+                    <article className="group grid min-h-105 grid-cols-1 overflow-hidden rounded-[18px] bg-[#15161b] sm:grid-cols-[0.95fr_1.05fr] md:col-span-2">
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between bg-[#15161b] p-6 sm:p-7">
                             <div>
@@ -86,7 +113,7 @@ export default function Features() {
                                 <h3 className="mt-3 max-w-[16rem] text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[24px]">
                                     Time, with another dimension.
                                 </h3>
-                                <p className="mt-3 max-w-[19rem] text-[13px] leading-[1.58] text-[#9fa4b0]">
+                                <p className="mt-3 max-w-76 text-[13px] leading-[1.58] text-[#9fa4b0]">
                                     Experience realistic Liquid Glass clocks with optical refraction,
                                     atmospheric depth, adaptive edges, shadows, glow, and subtle
                                     shimmer.
@@ -98,11 +125,11 @@ export default function Features() {
                         </div>
 
                         {/* Right Lime Visual Panel */}
-                        <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#c7f500] px-6 pt-6 sm:px-7 sm:pt-7">
+                        <div className="relative flex min-h-85 flex-col justify-between overflow-hidden bg-[#c7f500] px-6 pt-6 sm:px-7 sm:pt-7">
                             {/* Subtle Background Watermark */}
                             <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute -right-6 top-16 select-none text-[120px] font-black leading-none tracking-[-0.08em] text-[#0b0d05]/[0.05] sm:text-[148px]"
+                                className="pointer-events-none absolute -right-6 top-16 select-none text-[120px] font-black leading-none tracking-[-0.08em] text-[#0b0d05]/5 sm:text-[148px]"
                             >
                                 3D
                             </span>
@@ -111,16 +138,16 @@ export default function Features() {
                                 <p className="text-[11px] font-semibold text-[#232b00]/75">
                                     Liquid glass that bends light
                                 </p>
-                                <h4 className="mt-2 max-w-[14.5rem] text-[28px] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#0c0e06] sm:text-[31px]">
+                                <h4 className="mt-2 max-w-58 text-[28px] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#0c0e06] sm:text-[31px]">
                                     3D depth right behind your photo
                                 </h4>
-                                <p className="mt-2.5 max-w-[15rem] text-[11px] leading-[1.4] text-[#232b00]/70">
+                                <p className="mt-2.5 max-w-60 text-[11px] leading-[1.4] text-[#232b00]/70">
                                     Real AGSL optical refraction — crisp on every lock screen.
                                 </p>
                             </div>
 
                             {/* Tilted Phone Mockup + Burst Rays */}
-                            <div className="relative z-10 mx-auto -mb-3 mt-5 w-[190px] sm:w-[214px]">
+                            <div className="relative z-10 mx-auto -mb-3 mt-5 w-47.5 sm:w-53.5">
                                 {/* Comic Burst Rays */}
                                 <svg
                                     aria-hidden="true"
@@ -136,7 +163,7 @@ export default function Features() {
                                     />
                                 </svg>
 
-                                <div className="relative aspect-[9/19] w-full origin-bottom -rotate-[6deg] translate-y-2 overflow-hidden rounded-[26px] border-[5px] border-[#0c0e0f] bg-black shadow-[0_22px_45px_rgba(0,0,0,0.42)] transition-transform duration-500 ease-out group-hover:-rotate-[4deg] group-hover:translate-y-0">
+                                <div className="relative aspect-9/19 w-full origin-bottom -rotate-6 translate-y-2 overflow-hidden rounded-[26px] border-[5px] border-[#0c0e0f] bg-black shadow-[0_22px_45px_rgba(0,0,0,0.42)] transition-transform duration-500 ease-out group-hover:rotate-[-4deg]group-hover:translate-y-0">
                                     {/* Tiny close icon matching reference */}
                                     <span
                                         aria-hidden="true"
@@ -159,10 +186,10 @@ export default function Features() {
                     {/* Card 02 — Top Blue Banner + Dark Bottom (right column on Row 1) */}
                     <article className="group flex flex-col overflow-hidden rounded-[18px] bg-[#15161b]">
                         {/* Top Blue Banner */}
-                        <div className="relative min-h-[168px] overflow-hidden bg-gradient-to-br from-[#1f62ff] via-[#1754ef] to-[#1142d4] p-6 pb-8">
+                        <div className="relative min-h-42 overflow-hidden bg-linear-to-br from-[#1f62ff] via-[#1754ef] to-[#1142d4] p-6 pb-8">
                             <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute -bottom-5 right-1 select-none text-[110px] font-black leading-none tracking-[-0.08em] text-white/[0.08]"
+                                className="pointer-events-none absolute -bottom-5 right-1 select-none text-[110px] font-black leading-none tracking-[-0.08em] text-white/8"
                             >
                                 AI
                             </span>
@@ -170,17 +197,17 @@ export default function Features() {
                                 <p className="text-[10.5px] font-medium text-blue-100/80">
                                     your studio, on-device
                                 </p>
-                                <h4 className="mt-1.5 max-w-[12rem] text-[28px] font-extrabold leading-[0.98] tracking-[-0.04em] text-white">
+                                <h4 className="mt-1.5 max-w-48 text-[28px] font-extrabold leading-[0.98] tracking-[-0.04em] text-white">
                                     Build from any photo
                                 </h4>
-                                <p className="mt-2.5 max-w-[14.5rem] text-[10.5px] leading-[1.35] text-blue-100/75">
+                                <p className="mt-2.5 max-w-58 text-[10.5px] leading-[1.35] text-blue-100/75">
                                     Cut out, refine with a tiny brush &amp; place from 3D.
                                 </p>
                             </div>
                             {/* Subtle tilted phone top bezel peek */}
                             <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute -bottom-4 right-3 h-7 w-36 -rotate-[3deg] rounded-t-xl border-t-2 border-white/15 bg-[#090b10] shadow-lg transition-transform duration-500 group-hover:-translate-y-0.5"
+                                className="pointer-events-none absolute -bottom-4 right-3 h-7 w-36 -rotate-3 rounded-t-xl border-t-2 border-white/15 bg-[#090b10] shadow-lg transition-transform duration-500 group-hover:-translate-y-0.5"
                             />
                         </div>
 
@@ -212,11 +239,11 @@ export default function Features() {
                             className="group flex flex-col overflow-hidden rounded-[18px] bg-[#15161b]"
                         >
                             {/* Top Colored Banner */}
-                            <div className={`relative min-h-[164px] overflow-hidden p-6 pb-8 ${card.bannerClass}`}>
+                            <div className={`relative min-h-41 overflow-hidden p-6 pb-8 ${card.bannerClass}`}>
                                 {card.watermark && (
                                     <span
                                         aria-hidden="true"
-                                        className="pointer-events-none absolute -bottom-4 -right-2 select-none text-[96px] font-black leading-none tracking-[-0.07em] text-white/[0.08]"
+                                        className="pointer-events-none absolute -bottom-4 -right-2 select-none text-[96px] font-black leading-none tracking-[-0.07em] text-white/8"
                                     >
                                         {card.watermark}
                                     </span>
@@ -226,11 +253,11 @@ export default function Features() {
                                     <p className={`text-[10.5px] font-medium ${card.bannerEyebrowClass}`}>
                                         {card.bannerEyebrow}
                                     </p>
-                                    <h4 className={`mt-1.5 max-w-[13.5rem] text-[27px] font-extrabold leading-[0.98] tracking-[-0.04em] ${card.bannerTitleClass}`}>
+                                    <h4 className={`mt-1.5 max-w-54 text-[27px] font-extrabold leading-[0.98] tracking-[-0.04em] ${card.bannerTitleClass}`}>
                                         {card.bannerTitle}
                                     </h4>
                                     {card.bannerSubtitle && (
-                                        <p className={`mt-2.5 max-w-[15rem] text-[10.5px] leading-[1.35] ${card.bannerSubtitleClass}`}>
+                                        <p className={`mt-2.5 max-w-60 text-[10.5px] leading-[1.35] ${card.bannerSubtitleClass}`}>
                                             {card.bannerSubtitle}
                                         </p>
                                     )}
@@ -286,7 +313,7 @@ export default function Features() {
                     ))}
 
                     {/* Card 06 — Full Width Horizontal Split */}
-                    <article className="group grid min-h-[245px] grid-cols-1 overflow-hidden rounded-[18px] bg-[#15161b] md:col-span-2 md:grid-cols-[0.42fr_0.58fr] lg:col-span-3">
+                    <article className="group grid min-h-61.25 grid-cols-1 overflow-hidden rounded-[18px] bg-[#000000] md:col-span-2 md:grid-cols-[0.52fr_0.48fr] lg:col-span-3">
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between p-6 sm:p-8">
                             <div>
@@ -307,16 +334,25 @@ export default function Features() {
                         </div>
 
                         {/* Right Emerald Preview Panel */}
-                        <div className="relative min-h-[240px] overflow-hidden bg-[#0bb87e] md:min-h-[260px]">
-                            <div className="absolute left-1/2 top-1/2 aspect-[9/17] w-[265px] -translate-x-1/2 -translate-y-1/2 rotate-[5deg] overflow-hidden rounded-[34px] border-[7px] border-[#0d1012] bg-black shadow-[0_24px_55px_rgba(0,0,0,0.42)] transition-transform duration-500 ease-out group-hover:rotate-[3deg] group-hover:scale-[1.02] sm:w-[300px] lg:w-[330px]">
+                        <div ref={phoneStage} className="feature-phone-stage relative min-h-80 overflow-hidden sm:min-h-85">
+                            <div className="absolute left-[4%] top-1/2 aspect-square w-[48%] -translate-y-1/2">
                                 <Image
-                                    src="/feature-depth-2.jpg"
-                                    alt="Preview of a depth wallpaper with a 11:02 glass clock behind a sports car spoiler against misty mountains"
+                                    src="/feature.png"
+                                    alt="Wallpaper customization controls"
                                     fill
-                                    sizes="(max-width: 640px) 265px, (max-width: 1024px) 300px, 330px"
-                                    className="object-cover object-[center_42%]"
+                                    sizes="(max-width: 768px) 25vw, 220px"
+                                    className="object-contain"
                                 />
                             </div>
+                            <Image
+                                ref={phoneImage}
+                                src="/feature-mobile.png"
+                                alt="Phone displaying a depth wallpaper with a sports car and glass clock"
+                                width={406}
+                                height={659}
+                                sizes="(max-width: 768px) 40vw, 230px"
+                                className="feature-phone absolute bottom-[3%] right-[5%] h-[94%] w-auto max-w-[44%] object-contain"
+                            />
                         </div>
                     </article>
                 </div>
