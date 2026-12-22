@@ -15,6 +15,7 @@ export default function SmoothScroll() {
 
         lenis.on("scroll", updateScroll);
         gsap.ticker.add(updateLenis);
+        ScrollTrigger.refresh();
         gsap.ticker.lagSmoothing(0);
 
         return () => {

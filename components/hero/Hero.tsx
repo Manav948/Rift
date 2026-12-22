@@ -54,7 +54,7 @@ export default function Hero() {
                     id="hero-details"
                     className="mt-10 text-center font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:mt-14 sm:text-xs sm:tracking-[0.2em]"
                 >
-                    <span className="text-cyan-300">8,000+ downloads</span>
+                    <span className="text-cyan-300">10,0000+ downloads</span>
                     <span className="mx-2 text-slate-600">·</span>
                     Zero ads
                     <span className="mx-2 text-slate-600">·</span>
