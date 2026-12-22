@@ -80,7 +80,7 @@ export default function Footer() {
                 <p className="absolute bottom-7 left-6 m-0 text-[10px] font-medium tracking-[.12em] text-black/55 uppercase sm:left-10 sm:text-xs lg:left-14">Make space for your own style</p>
                 <div className="pointer-events-none absolute right-[22%] bottom-[14%] h-8 w-12 rotate-[18deg] bg-black sm:h-11 sm:w-[68px]" aria-hidden="true" />
                 <div className="absolute inset-x-0 bottom-0 flex justify-center overflow-hidden">
-                    <span aria-label="Rift" className="flex items-end text-[clamp(110px,27vw,320px)] leading-[.72] font-black tracking-[-.105em]">
+                    <span aria-label="Rift" className="flex items-end text-[clamp(110px,27vw,320px)] leading-[.72] font-black tracking-[.015em]">
                         {wordmark.map((letter, index) => <span key={letter} ref={(element) => { if (element) markLettersRef.current[index] = element; }} aria-hidden="true" className="inline-block origin-bottom">{letter}</span>)}
                     </span>
                 </div>
