@@ -1,6 +1,7 @@
 import Button from "@/components/Button";
 import ParticleRays from "@/components/ParticleRays";
 import Image from "next/image";
+import { Star } from "lucide-react";
 
 export default function Hero() {
     return (
@@ -43,10 +44,15 @@ export default function Hero() {
                 <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
                     <Button label="Download APK" href="#hero-details" />
                     <a
-                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[15px] border border-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5 motion-reduce:transition-none"
-                        href="#hero-details"
+                        className="group relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[15px] border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.08] motion-reduce:transform-none motion-reduce:transition-none"
+                        href="https://github.com/dipesht16/Rift"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Star Rift on GitHub"
                     >
-                        Get on Obtainium <span className="text-slate-400" aria-hidden="true">↗</span>
+                        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:transition-none" />
+                        <span>Star on GitHub</span>
+                        <Star className="size-4 text-white/75 transition-transform duration-500 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" fill="currentColor" aria-hidden="true" />
                     </a>
                 </div>
 

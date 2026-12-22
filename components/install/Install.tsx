@@ -1,6 +1,6 @@
 export default function Install() {
     return (
-        <section id="install" className="relative isolate flex min-h-[390px] items-center justify-center overflow-hidden bg-[#101014] px-6 py-[72px] text-center text-[#f5f5f7] max-[600px]:min-h-[350px] max-[600px]:px-5 max-[600px]:py-[58px]">
+        <section id="install" className="relative isolate flex min-h-[390px] items-center justify-center overflow-hidden bg-black px-6 py-[72px] text-center text-[#f5f5f7] max-[600px]:min-h-[350px] max-[600px]:px-5 max-[600px]:py-[58px]">
             <div className="pointer-events-none absolute -inset-x-[18%] -top-[35%] -z-10 h-[440px] rounded-[50%] bg-[radial-gradient(ellipse,rgba(255,255,255,0.07),transparent_68%)]" aria-hidden="true" />
             <div className="w-full max-w-[820px]">
                 <p className="mb-5 text-[11px] leading-[1.4] font-extrabold tracking-[.055em] text-white uppercase max-[600px]:mb-4">Ready to install</p>

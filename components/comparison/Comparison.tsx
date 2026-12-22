@@ -15,7 +15,7 @@ export default function Comparison() {
             <div className="relative mx-auto max-w-6xl">
                 <div className="max-w-2xl">
                     <h2 className="mt-3 text-3xl font-bold leading-[1.05] tracking-[-0.045em] text-white sm:text-4xl lg:text-[3.15rem]">Your gallery. Your imagination. Your wallpaper.</h2>
-                    <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400 sm:text-base sm:leading-7">Rift transforms ordinary photos into layered depth experiences with intelligent subject isolation and customizable visual effects.</p>
+                    <p className="mt-4 max-w-xl text-sm leading-6 text-white sm:text-base sm:leading-7">Rift transforms ordinary photos into layered depth experiences with intelligent subject isolation and customizable visual effects.</p>
                 </div>
 
                 <div className="mt-9 grid items-center gap-7 lg:mt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
@@ -29,7 +29,7 @@ export default function Comparison() {
                                 </span>
                                 <div className="pt-0.5">
                                         <h3 className="text-base font-semibold tracking-[-0.015em] text-white lg:text-lg">{feature.title}</h3>
-                                        <p className="mt-1.5 max-w-md text-sm leading-6 text-slate-300 lg:text-[15px] lg:leading-7">{feature.description}</p>
+                                        <p className="mt-1.5 max-w-md text-sm leading-6 text-white lg:text-[15px] lg:leading-7">{feature.description}</p>
                                 </div>
                             </li>
                         ))}

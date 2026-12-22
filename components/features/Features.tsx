@@ -22,7 +22,6 @@ const middleCards = [
         title: "Motion without compromise.",
         description:
             "Enjoy subtle animated effects with intelligent power management. Default static mode redraws only once per minute, while the wallpaper pauses when the screen is off or battery saver is active.",
-        footer: "Designed for low battery usage.",
     },
     {
         bannerClass: "bg-[#ffd500]",
@@ -40,7 +39,6 @@ const middleCards = [
         title: "Add another layer.",
         description:
             "Import transparent PNG and WebP stickers or create stickers from your own photos. Position them behind or in front of your wallpaper subject.",
-        footer: "Your own visual elements.",
     },
     {
         bannerClass: "bg-gradient-to-br from-[#6d3bff] via-[#5e2ef2] to-[#4c22e0]",
@@ -62,7 +60,6 @@ const middleCards = [
         title: "Find your next dimension.",
         description:
             "Discover a curated collection of ready-to-apply depth wallpapers, explore categories, and save your favorites.",
-        footer: "Curated wallpaper collection.",
     },
 ];
 
@@ -107,19 +104,19 @@ export default function Features() {
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between bg-[#15161b] p-6 sm:p-7">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#e8be4a]">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     01 · 3D Liquid Glass Clocks
                                 </p>
                                 <h3 className="mt-3 max-w-[16rem] text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[24px]">
                                     Time, with another dimension.
                                 </h3>
-                                <p className="mt-3 max-w-76 text-[13px] leading-[1.58] text-[#9fa4b0]">
+                                <p className="mt-3 max-w-76 text-[13px] leading-[1.58] text-white">
                                     Experience realistic Liquid Glass clocks with optical refraction,
                                     atmospheric depth, adaptive edges, shadows, glow, and subtle
                                     shimmer.
                                 </p>
                             </div>
-                            <p className="mt-8 text-[11px] font-semibold text-[#e8be4a]">
+                            <p className="mt-8 text-[11px] font-semibold text-white">
                                 Powered by Android 13+ AGSL.
                             </p>
                         </div>
@@ -214,19 +211,19 @@ export default function Features() {
                         {/* Bottom Dark Area */}
                         <div className="flex flex-1 flex-col justify-between p-6">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#e8be4a]">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     02 · Build from any photo
                                 </p>
                                 <h3 className="mt-2.5 text-[21px] font-bold leading-[1.15] tracking-[-0.03em] text-white">
                                     Start with any photo.
                                 </h3>
-                                <p className="mt-2.5 text-[13px] leading-[1.58] text-[#9fa4b0]">
+                                <p className="mt-2.5 text-[13px] leading-[1.58] text-white">
                                     Turn your gallery photos into depth wallpapers using on-device
                                     AI subject isolation, precision brushes, erasers, magnification,
                                     and intuitive editing tools.
                                 </p>
                             </div>
-                            <p className="mt-6 text-[11px] font-semibold text-[#e8be4a]">
+                            <p className="mt-6 text-[11px] font-semibold text-white">
                                 On-device AI processing.
                             </p>
                         </div>
@@ -295,7 +292,7 @@ export default function Features() {
                             {/* Bottom Dark Content */}
                             <div className="flex flex-1 flex-col justify-between p-6">
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#e8be4a]">
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                         {card.eyebrow}
                                     </p>
                                     <h3 className="mt-2.5 text-[21px] font-bold leading-[1.15] tracking-[-0.03em] text-white">
@@ -305,9 +302,6 @@ export default function Features() {
                                         {card.description}
                                     </p>
                                 </div>
-                                <p className="mt-6 text-[11px] font-semibold text-[#e8be4a]">
-                                    {card.footer}
-                                </p>
                             </div>
                         </article>
                     ))}
@@ -317,18 +311,18 @@ export default function Features() {
                         {/* Left Dark Panel */}
                         <div className="flex flex-col justify-between p-6 sm:p-8">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#e8be4a]">
+                                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
                                     06 · Preview live &amp; apply fast
                                 </p>
                                 <h3 className="mt-3 max-w-sm text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[25px]">
                                     What you see is what you get.
                                 </h3>
-                                <p className="mt-3 max-w-sm text-[13px] leading-[1.58] text-[#9fa4b0]">
+                                <p className="mt-3 max-w-sm text-[13px] leading-[1.58] text-white">
                                     Preview your creation and apply it directly to your Home Screen,
                                     Lock Screen, or both.
                                 </p>
                             </div>
-                            <p className="mt-8 text-[11px] font-semibold text-[#e8be4a]">
+                            <p className="mt-8 text-[11px] font-semibold text-white">
                                 One-tap application.
                             </p>
                         </div>
