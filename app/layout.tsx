@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import StyledComponentsRegistry from "@/lib/StyledComponentsRegistry";
+import SmoothScroll from "@/lib/SmoothScroll";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
 
 const satoshi = localFont({
   src: "../public/fonts/Satoshi-Variable.woff2",
