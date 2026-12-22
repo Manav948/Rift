@@ -5,6 +5,8 @@ import Features from "@/components/features/Features";
 import HowItWorks from "@/components/how-it-works/HowItWorks";
 import RuntimeShader from "@/components/runtime-shader/RuntimeShader";
 import Privacy from "@/components/privacy/Privacy";
+import Community from "@/components/community/Community";
+import Install from "@/components/install/Install";
 
 export default function Home() {
   return (
@@ -16,6 +18,8 @@ export default function Home() {
       <HowItWorks />
       <RuntimeShader />
       <Privacy />
+      <Community />
+      <Install />
     </main>
   );
 }
