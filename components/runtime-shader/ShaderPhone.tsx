@@ -9,10 +9,20 @@ import PixelSwap from "@/components/PixelSwap";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const wallpaperFrames = [
+    "/1.jpeg",
+    "/2.jpeg",
+    "/3.jpeg",
+    "/one.jpeg",
+    "/two.jpeg",
+    "/after.jpeg",
+];
+
 export default function ShaderPhone() {
     const stageRef = useRef<HTMLDivElement>(null);
     const phoneRef = useRef<HTMLDivElement>(null);
-    const [showAfter, setShowAfter] = useState(false);
+    const transitionTimer = useRef<number | null>(null);
+    const [swap, setSwap] = useState({ front: 0, back: 1, active: false });
 
     useGSAP(() => {
         const stage = stageRef.current;
@@ -47,12 +57,28 @@ export default function ShaderPhone() {
     }, { scope: stageRef });
 
     useEffect(() => {
-        const interval = window.setInterval(() => {
-            setShowAfter((current) => !current);
-        }, 3600);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            transitionTimer.current = window.setTimeout(() => {
+                setSwap((current) => ({ ...current, active: true }));
+            }, 3200);
+        }
 
-        return () => window.clearInterval(interval);
+        return () => {
+            if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+        };
     }, []);
+
+    const advanceSwap = (showingBack: boolean) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
+
+        transitionTimer.current = window.setTimeout(() => {
+            setSwap((current) => showingBack
+                ? { front: (current.back + 1) % wallpaperFrames.length, back: current.back, active: false }
+                : { front: current.front, back: (current.front + 1) % wallpaperFrames.length, active: true },
+            );
+        }, 3200);
+    };
 
     return (
         <div ref={stageRef} className="relative w-fit">
@@ -60,8 +86,8 @@ export default function ShaderPhone() {
             <PixelSwap
                 firstContent={
                     <Image
-                        src="/before-1.jpg"
-                        alt="Before: selected photo"
+                        src={wallpaperFrames[swap.front]}
+                        alt="Rift depth wallpaper preview"
                         fill
                         sizes="(max-width: 768px) 240px, (max-width: 1024px) 270px, 320px"
                         className="object-cover"
@@ -69,14 +95,15 @@ export default function ShaderPhone() {
                 }
                 secondContent={
                     <Image
-                        src="/after-1.jpg"
-                        alt="After: depth wallpaper preview"
+                        src={wallpaperFrames[swap.back]}
+                        alt="Another Rift depth wallpaper preview"
                         fill
                         sizes="(max-width: 768px) 240px, (max-width: 1024px) 270px, 320px"
                         className="object-cover"
                     />
                 }
-                active={showAfter}
+                active={swap.active}
+                onComplete={advanceSwap}
                 trigger="none"
                 pattern="diagonal"
                 pixelSize={30}
@@ -87,12 +114,7 @@ export default function ShaderPhone() {
                 aspectRatio="9 / 17"
                 className="absolute inset-[7px] h-auto w-auto rounded-[32px]"
             />
-            <div className="pointer-events-none absolute inset-[7px] rounded-[32px] bg-gradient-to-b from-black/35 via-transparent to-black/45" />
             <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[3.5%] z-10 h-4 w-[34%] -translate-x-1/2 rounded-full bg-black shadow-inner sm:h-[18px]" />
-            <div className="pointer-events-none absolute inset-x-0 top-[17%] z-10 text-center">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.12em] text-white/90">Mon · Dec 20</p>
-                <p className="mt-1 text-[48px] font-medium leading-none tracking-[-0.07em] text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">09:41</p>
-            </div>
             </div>
         </div>
     );

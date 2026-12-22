@@ -391,11 +391,11 @@ function PixelSwap({
     if (!intro || shownRef.current) return;
     const images = [...(layerRefs.current[0]?.querySelectorAll('img') ?? [])].filter(image => !image.complete);
     let started = false;
-    let timer = 0;
+    let timer: number | undefined;
     const begin = () => {
       if (started) return;
       started = true;
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       waitingRef.current = false;
       if (launchRef.current('intro', true, null)) return;
       setLayer(0, true, '');
@@ -416,10 +416,10 @@ function PixelSwap({
       image.addEventListener('load', settle, { once: true });
       image.addEventListener('error', settle, { once: true });
     });
-    timer = setTimeout(begin, 3000);
+    timer = window.setTimeout(begin, 3000);
     return () => {
       started = true;
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       waitingRef.current = false;
       images.forEach(image => {
         image.removeEventListener('load', settle);

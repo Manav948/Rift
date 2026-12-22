@@ -98,10 +98,6 @@ export default function RuntimeShader() {
                         <div className="relative z-10 py-12">
                             <ShaderPhone />
                         </div>
-                        <div className="absolute right-4 bottom-5 z-20 hidden max-w-[145px] -rotate-3 bg-white px-3 py-2.5 text-black shadow-xl sm:block sm:right-6 sm:bottom-7 sm:px-4 sm:py-3">
-                            <p className="m-0 text-[9px] font-bold uppercase tracking-[0.1em]">Depth, in motion</p>
-                            <p className="mt-1 mb-0 text-[9px] leading-relaxed text-black/60">Light reacts to every layer.</p>
-                        </div>
                     </div>
                 </div>
             </div>
