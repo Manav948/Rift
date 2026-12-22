@@ -6,7 +6,9 @@ import HowItWorks from "@/components/how-it-works/HowItWorks";
 import RuntimeShader from "@/components/runtime-shader/RuntimeShader";
 import Privacy from "@/components/privacy/Privacy";
 import Community from "@/components/community/Community";
+import FAQ from "@/components/faq/FAQ";
 import Install from "@/components/install/Install";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (
@@ -19,7 +21,9 @@ export default function Home() {
       <RuntimeShader />
       <Privacy />
       <Community />
+      <FAQ />
       <Install />
+      <Footer />
     </main>
   );
 }
