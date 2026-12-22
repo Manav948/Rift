@@ -4,6 +4,25 @@
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
+.mobile-menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-1rem);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms;
+}
+
+details[open] > .mobile-menu-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-panel,
+  .mobile-menu-panel * {
+    transition-duration: 0.01ms !important;
+  }
+}
 
 @keyframes comparison-timeline-flow {
   0% { top: 0; opacity: 0; }

@@ -12,8 +12,33 @@ const satoshi = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Rift — Your screen. Your dimension.",
-  description: "Step into a digital space shaped around you.",
+  applicationName: "Rift",
+  title: {
+    default: "Rift — Your screen. Your dimension.",
+    template: "%s | Rift",
+  },
+  description:
+    "Rift transforms your desktop into a personal digital space, with immersive visuals and tools shaped around you.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Rift",
+    title: "Rift — Your screen. Your dimension.",
+    description:
+      "Rift transforms your desktop into a personal digital space, with immersive visuals and tools shaped around you.",
+    images: ["/logo.png"],
+  },
+  twitter: {
+    card: "summary",
+    title: "Rift — Your screen. Your dimension.",
+    description:
+      "Rift transforms your desktop into a personal digital space, with immersive visuals and tools shaped around you.",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

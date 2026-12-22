@@ -78,7 +78,7 @@ export default function ShaderPhone() {
 
     return (
         <div ref={stageRef} className="relative w-fit">
-            <div ref={phoneRef} className="relative aspect-[9/18] w-[250px] opacity-0 overflow-hidden rounded-[42px] border-[7px] border-[#292a31] bg-[#0b0c10] shadow-[0_28px_80px_rgba(0,0,0,0.65)] sm:w-[276px] lg:w-[304px]">
+            <div ref={phoneRef} className="relative aspect-[9/18] w-[250px] opacity-0 overflow-hidden rounded-[42px] border-[7px] border-[#292a31] bg-black shadow-[0_28px_80px_rgba(0,0,0,0.65)] sm:w-[276px] lg:w-[304px]">
                 <PixelSwap
                     firstContent={
                         <Image

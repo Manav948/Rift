@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import Letstalk from "@/components/Letstalk";
 
@@ -10,17 +11,18 @@ const sectionLinks = [
   { label: "Install", href: "#install" },
 ];
 
-const linkClass = "whitespace-nowrap text-xs font-medium text-white/75 transition-colors hover:text-white focus-visible:text-white";
+const linkClass =
+  "whitespace-nowrap text-xs font-medium text-white/75 transition-colors hover:text-white focus-visible:text-white";
 
 const Navbar = () => {
   return (
-    <header className="absolute inset-x-0 top-0 z-50 px-5 pt-4 sm:px-8 sm:pt-5 lg:px-12">
+    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-3 sm:px-8 sm:pt-5 lg:px-12">
       <nav
-        className="mx-auto grid min-h-16 w-full max-w-360 grid-cols-[1fr_auto] items-center gap-4 xl:grid-cols-[auto_1fr_auto]"
+        className="mx-auto flex min-h-14 w-full max-w-360 items-center justify-between gap-2 sm:min-h-16 sm:gap-4 xl:grid xl:grid-cols-[auto_1fr_auto]"
         aria-label="Main navigation"
       >
         <a
-          className="group inline-flex w-fit items-center gap-2.5 text-white no-underline"
+          className="group inline-flex min-w-0 items-center gap-2 text-white no-underline sm:gap-2.5"
           href="#home"
           aria-label="Rift home"
         >
@@ -30,30 +32,96 @@ const Navbar = () => {
             height={40}
             alt=""
             priority
-            className="h-8 w-8 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(91,102,255,0.4)]"
+            className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(91,102,255,0.4)] sm:h-8 sm:w-8"
           />
-          <span className="bg-linear-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-base font-bold leading-none tracking-[0.12em] text-transparent sm:text-lg">RIFTWALLS</span>
+          <span className="bg-linear-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-sm font-bold leading-none tracking-[0.12em] text-transparent sm:text-lg">
+            RIFT
+          </span>
         </a>
 
         <div className="hidden items-center justify-center gap-3 xl:flex 2xl:gap-4">
           {sectionLinks.map((link) => (
-            <a key={link.href} className={linkClass} href={link.href}>{link.label}</a>
+            <a key={link.href} className={linkClass} href={link.href}>
+              {link.label}
+            </a>
           ))}
         </div>
 
-        <div className="flex items-center justify-end gap-3">
-          <details className="relative xl:hidden">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10 [&::-webkit-details-marker]:hidden">
-              Explore
-              <span aria-hidden="true" className="text-white/60">⌄</span>
+        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+          <details className="group relative xl:hidden">
+            <summary
+              aria-label="Toggle navigation menu"
+              className="relative z-[60] flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-5 w-5 transition-transform duration-300 group-open:rotate-90"
+              >
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  className="transition-opacity duration-300 group-open:opacity-0"
+                />
+                <path
+                  d="m6 6 12 12M18 6 6 18"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  className="opacity-0 transition-opacity duration-300 group-open:opacity-100"
+                />
+              </svg>
             </summary>
-            <div className="absolute top-[calc(100%+10px)] right-0 grid w-[min(86vw,320px)] grid-cols-2 gap-x-5 gap-y-1 rounded-2xl border border-white/10 bg-[#101014]/95 p-4 shadow-2xl backdrop-blur-xl">
-              {sectionLinks.map((link) => (
-                <a key={link.href} className={`${linkClass} rounded-lg px-2 py-2.5`} href={link.href}>{link.label}</a>
-              ))}
+            <div className="mobile-menu-panel fixed inset-0 z-50 flex min-h-dvh flex-col bg-[#101014] px-5 pb-7 pt-16 shadow-2xl sm:px-10 sm:pt-20">
+              <div className="mb-5 flex items-center border-b border-white/10 pb-4">
+                <a
+                  href="#home"
+                  aria-label="Rift home"
+                  className="inline-flex items-center gap-2.5"
+                >
+                  <Image
+                    src="/logo.png"
+                    width={40}
+                    height={40}
+                    alt=""
+                    className="h-8 w-8 object-contain drop-shadow-[0_0_14px_rgba(91,102,255,0.4)]"
+                  />
+                  <span className="bg-linear-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-base font-bold tracking-[0.12em] text-transparent">
+                    RIFT
+                  </span>
+                </a>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                {sectionLinks.map((link, index) => (
+                  <a
+                    key={link.href}
+                    className="group/link flex items-center gap-4 border-b border-white/[0.06] py-2.5 text-3xl font-medium tracking-tight text-white/60 transition-all duration-300 hover:translate-x-2 hover:border-white/20 hover:text-white focus-visible:translate-x-2 focus-visible:text-white focus-visible:outline-none sm:py-3 sm:text-4xl"
+                    href={link.href}
+                    onClick={(event) => {
+                      event.currentTarget.closest("details")?.removeAttribute("open");
+                    }}
+                  >
+                    <span className="w-6 text-xs text-white/30 transition-colors duration-300 group-hover/link:text-cyan-200">
+                      0{index + 1}
+                    </span>
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+              <a
+                href="mailto:hello@rift.dev"
+                className="mt-auto inline-flex w-fit items-center gap-2 pt-8 text-sm font-medium text-white/80 transition-colors duration-300 hover:text-white"
+              >
+                Let&apos;s talk <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </details>
-          <Letstalk />
+          <div className="hidden xl:block">
+            <Letstalk />
+          </div>
         </div>
       </nav>
     </header>

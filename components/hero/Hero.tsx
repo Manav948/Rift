@@ -5,7 +5,7 @@ import { Star } from "lucide-react";
 
 export default function Hero() {
     return (
-        <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#070910] px-6 text-white sm:px-10 lg:px-16">
+        <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black px-6 text-white sm:px-10 lg:px-16">
             <div className="pointer-events-none absolute inset-0 -z-10 opacity-90">
                 <ParticleRays
                     color="#94a3b8"

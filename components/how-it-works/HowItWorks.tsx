@@ -72,7 +72,7 @@ export default function HowItWorks() {
                                 sizes="(max-width: 768px) 100vw, 33vw"
                                 className="z-0 object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                             />
-                            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/15 to-black/10" aria-hidden="true" />
+                            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black" aria-hidden="true" />
                             <div
                                 className={`absolute inset-x-0 bottom-0 z-20 p-5 transition-[transform,opacity] duration-500 ease-out sm:p-6 motion-reduce:translate-y-0 motion-reduce:opacity-100 ${visibleCards.includes(index) ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"} group-hover:!delay-0 group-hover:translate-y-3 group-hover:opacity-0`}
                             >
