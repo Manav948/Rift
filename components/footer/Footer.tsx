@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const linkGroups = [
     { title: "Explore", links: [{ label: "Home", href: "#home" }, { label: "Features", href: "#features" }, { label: "Community", href: "#community" }, { label: "Questions", href: "#faq" }] },
-    { title: "Project", links: [{ label: "Download Rift", href: "#install" }, { label: "GitHub source", href: "#source" }, { label: "Privacy", href: "#privacy" }, { label: "Contact", href: "mailto:hello@rift.app" }] },
+    { title: "Project", links: [{ label: "Download Rift", href: "https://github.com/dipesht16/Rift/releases" }, { label: "GitHub source", href: "https://github.com/dipesht16/Rift" }, { label: "Privacy", href: "#privacy" }, { label: "Contact", href: "mailto:hello@rift.app" }] },
 ];
 const wordmark = ["R", "i", "f", "t"];
 
