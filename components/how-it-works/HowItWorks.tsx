@@ -64,7 +64,7 @@ export default function HowItWorks() {
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-4">
                     {steps.map(({ title, description, image, imageAlt }, index) => (
-                        <article data-card-index={index} key={title} className={`group relative isolate min-h-[420px] overflow-hidden rounded-[18px] bg-[#111111] sm:min-h-[500px] ${index === 0 ? "md:col-start-1" : index === 1 ? "md:col-start-3" : "md:col-start-5"}`}>
+                        <article data-card-index={index} key={title} className={`group relative isolate min-h-[420px] overflow-hidden rounded-[18px] bg-black sm:min-h-[500px] ${index === 0 ? "md:col-start-1" : index === 1 ? "md:col-start-3" : "md:col-start-5"}`}>
                             <Image
                                 src={image}
                                 alt={imageAlt}

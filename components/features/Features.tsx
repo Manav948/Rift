@@ -132,7 +132,7 @@ export default function Features() {
 
     }, { scope: sectionRef });
     return (
-        <section ref={sectionRef} id="guides" className="bg-[#0b0c10] px-5 pb-20 pt-10 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
+        <section ref={sectionRef} id="guides" className="bg-black px-5 pb-20 pt-10 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
             <div className="mx-auto max-w-6xl">
                 {/* Section Header */}
                 <div className="mb-8 max-w-xl sm:mb-10">

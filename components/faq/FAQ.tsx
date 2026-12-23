@@ -63,7 +63,7 @@ export default function FAQ() {
                 <h3>
                   <button
                     type="button"
-                    className={`flex min-h-14 w-full items-center justify-between gap-5 px-4 py-4 text-left text-[13px] font-semibold text-[#f7f7fa] transition-colors duration-300 sm:px-5 sm:text-sm ${isOpen ? "bg-[#111114]" : "hover:bg-white/[0.03]"}`}
+                    className={`flex min-h-14 w-full items-center justify-between gap-5 px-4 py-4 text-left text-[13px] font-semibold text-[#f7f7fa] transition-colors duration-300 sm:px-5 sm:text-sm ${isOpen ? "bg-[#111114]" : "hover:bg-white/3"}`}
                     aria-expanded={isOpen}
                     aria-controls={answerId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}

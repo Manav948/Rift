@@ -51,7 +51,7 @@ const Navbar = () => {
           <details className="group relative xl:hidden">
             <summary
               aria-label="Toggle navigation menu"
-              className="relative z-[60] flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden"
+              className="relative z-60 flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden"
             >
               <svg
                 aria-hidden="true"
@@ -98,7 +98,7 @@ const Navbar = () => {
                 {sectionLinks.map((link, index) => (
                   <a
                     key={link.href}
-                    className="group/link flex items-center gap-4 border-b border-white/[0.06] py-2.5 text-3xl font-medium tracking-tight text-white/60 transition-all duration-300 hover:translate-x-2 hover:border-white/20 hover:text-white focus-visible:translate-x-2 focus-visible:text-white focus-visible:outline-none sm:py-3 sm:text-4xl"
+                    className="group/link flex items-center gap-4 border-b border-white/6 py-2.5 text-3xl font-medium tracking-tight text-white/60 transition-all duration-300 hover:translate-x-2 hover:border-white/20 hover:text-white focus-visible:translate-x-2 focus-visible:text-white focus-visible:outline-none sm:py-3 sm:text-4xl"
                     href={link.href}
                     onClick={(event) => {
                       event.currentTarget.closest("details")?.removeAttribute("open");

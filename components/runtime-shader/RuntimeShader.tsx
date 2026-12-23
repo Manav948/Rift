@@ -93,7 +93,7 @@ export default function RuntimeShader() {
                         </ul>
                     </div>
 
-                    <div className="relative order-1 isolate flex min-h-[470px] items-center justify-center overflow-hidden bg-[#0b0b0d] sm:min-h-[560px] lg:order-1 lg:min-h-[640px]">
+                    <div className="relative order-1 isolate flex min-h-[470px] items-center justify-center overflow-hidden bg-black sm:min-h-[560px] lg:order-1 lg:min-h-[640px]">
                         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.07),transparent_68%)]" aria-hidden="true" />
                         <div className="relative z-10 py-12">
                             <ShaderPhone />
