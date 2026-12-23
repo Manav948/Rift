@@ -5,12 +5,16 @@ import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 
 const questions = [
   {
-    question: "Does Rift Walls drain battery?",
-    answer: "Rift Walls is not a video wallpaper. In default mode it redraws the clock once per minute and pauses when your screen is off or inside another app. Optional motion effects cap at approximately 12 FPS and automatically pause in Battery Saver.",
+    question: "Why is my phone's default lock-screen clock still visible?",
+    answer: "Some OPPO, Realme and OnePlus devices display their native system clock over live wallpapers. Rift Walls v2.1.4 includes a dedicated guide under Settings → Home & Lock → Hide Stock Lock Clock, with instructions for hiding the system clock using a one-time ADB permission setup.",
   },
   {
-    question: "Why does Android or Play Protect warn during APK installation?",
-    answer: "Android may show a warning when an app is installed outside Google Play. Rift Walls is open source; download the APK only from the official project release and review the source code if you want to verify it.",
+    question: "Why isn't my wallpaper applying to the Lock Screen on Xiaomi devices?",
+    answer: "MIUI and HyperOS may restrict live wallpapers because of battery management and system permissions. Rift Walls v2.1.4 introduces Xiaomi-specific setup guidance and shortcuts to help configure the required battery, autostart and lock-screen settings so your wallpaper can apply correctly.",
+  },
+  {
+    question: "Does Rift Walls drain battery?",
+    answer: "Rift Walls is not a video wallpaper. In default mode it redraws the clock once per minute and pauses when your screen is off or inside another app. Optional motion effects cap at approximately 12 FPS and automatically pause in Battery Saver.",
   },
   {
     question: "Which Android versions are supported?",
@@ -76,7 +80,7 @@ export default function FAQ() {
                   aria-hidden={!isOpen}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-4 pb-5 text-[12px] leading-[1.7] text-[#aaa8b6] sm:px-5 sm:pb-6 sm:text-[13px]">{item.answer}</p>
+                    <p className="px-4 pb-5 text-[12px] leading-[1.7] text-white sm:px-5 sm:pb-6 sm:text-[13px]">{item.answer}</p>
                   </div>
                 </div>
               </article>
