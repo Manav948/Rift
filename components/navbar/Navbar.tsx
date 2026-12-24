@@ -19,11 +19,11 @@ const Navbar = () => {
   return (
     <header className="absolute inset-x-0 top-0 z-50 px-4 pt-3 sm:px-8 sm:pt-5 lg:px-12">
       <nav
-        className="mx-auto flex min-h-14 w-full max-w-360 items-center justify-between gap-2 sm:min-h-16 sm:gap-4 xl:grid xl:grid-cols-[auto_1fr_auto]"
+        className="mx-auto flex min-h-14 w-full max-w-360 items-center justify-between gap-2 sm:min-h-16 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr]"
         aria-label="Main navigation"
       >
         <a
-          className="group inline-flex min-w-0 items-center gap-2 text-white no-underline sm:gap-2.5"
+          className="group inline-flex min-w-0 shrink-0 items-center gap-2 text-white no-underline sm:gap-2.5 xl:justify-self-start"
           href="#home"
           aria-label="Rift home"
         >
@@ -40,7 +40,7 @@ const Navbar = () => {
           </span>
         </a>
 
-        <div className="hidden items-center justify-center gap-3 xl:flex 2xl:gap-4">
+        <div className="hidden items-center justify-center gap-4 xl:flex xl:justify-self-center 2xl:gap-5">
           {sectionLinks.map((link) => (
             <a key={link.href} className={linkClass} href={link.href}>
               {link.label}
@@ -48,13 +48,13 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2.5 xl:justify-self-end">
           <LiveDownloads />
           <StarGithub compactOnMobile />
           <details className="group relative xl:hidden">
             <summary
               aria-label="Toggle navigation menu"
-              className="relative z-60 flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors duration-300 hover:border-white/40 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden"
+              className="relative z-60 flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-md transition-colors duration-300 hover:border-white/40 hover:bg-white/[0.15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-8 sm:w-8 [&::-webkit-details-marker]:hidden"
             >
               <svg
                 aria-hidden="true"

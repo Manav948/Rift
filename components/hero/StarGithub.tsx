@@ -54,7 +54,7 @@ const StarGithub = ({
                     ? `Star Rift on GitHub (${stars} stars)`
                     : "Star Rift on GitHub"
             }
-            className={`group relative inline-flex h-9 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md border-0 bg-[linear-gradient(#121213,#121213),linear-gradient(#121213_50%,rgba(18,18,19,0.6)_80%,rgba(18,18,19,0)),linear-gradient(90deg,hsl(0,100%,63%),hsl(90,100%,63%),hsl(210,100%,63%),hsl(195,100%,63%),hsl(270,100%,63%))] bg-[length:200%] py-2 text-xs font-medium text-white no-underline transition-transform duration-200 [background-clip:padding-box,border-box,border-box] [background-origin:border-box] [border:calc(0.08*1rem)_solid_transparent] animate-rainbow before:pointer-events-none before:absolute before:bottom-[-22%] before:left-1/2 before:z-0 before:h-[22%] before:w-[65%] before:-translate-x-1/2 before:animate-rainbow before:bg-[linear-gradient(90deg,hsl(0,100%,63%),hsl(90,100%,63%),hsl(210,100%,63%),hsl(195,100%,63%),hsl(270,100%,63%))] before:[filter:blur(calc(0.75*1rem))] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 active:scale-95 ${compactOnMobile ? "px-2.5 sm:px-3.5" : "px-3.5"} ${className}`.trim()}
+            className={`group relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-md border-0 bg-[linear-gradient(#121213,#121213),linear-gradient(#121213_50%,rgba(18,18,19,0.6)_80%,rgba(18,18,19,0)),linear-gradient(90deg,hsl(0,100%,63%),hsl(90,100%,63%),hsl(210,100%,63%),hsl(195,100%,63%),hsl(270,100%,63%))] bg-[length:200%] py-1.5 text-[11px] font-medium text-white no-underline transition-transform duration-200 [background-clip:padding-box,border-box,border-box] [background-origin:border-box] [border:calc(0.08*1rem)_solid_transparent] animate-rainbow before:pointer-events-none before:absolute before:bottom-[-22%] before:left-1/2 before:z-0 before:h-[22%] before:w-[65%] before:-translate-x-1/2 before:animate-rainbow before:bg-[linear-gradient(90deg,hsl(0,100%,63%),hsl(90,100%,63%),hsl(210,100%,63%),hsl(195,100%,63%),hsl(270,100%,63%))] before:[filter:blur(calc(0.75*1rem))] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 active:scale-95 ${compactOnMobile ? "px-2 sm:px-3" : "px-3"} ${className}`.trim()}
         >
 
 
@@ -69,7 +69,7 @@ const StarGithub = ({
                     Star on GitHub
                 </span>
             </div>
-            <div className={`relative z-10 flex items-center gap-1 text-xs ${compactOnMobile ? "ml-1.5 sm:ml-2.5" : "ml-2.5"}`}>
+            <div className={`relative z-10 flex items-center gap-1 text-[11px] ${compactOnMobile ? "ml-1.5 sm:ml-2" : "ml-2"}`}>
                 <span className="inline-block font-medium tabular-nums tracking-wider text-white">
                     {stars !== null ? formatStars(stars) : "—"}
                 </span>
