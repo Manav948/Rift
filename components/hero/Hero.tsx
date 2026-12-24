@@ -42,7 +42,7 @@ export default function Hero() {
                 </p>
 
                 <div className="mt-8 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
-                    <Button label="Download APK" href="https://github.com/dipesht16/Rift/releases/tag/v2.1.3" />
+                    <Button label="Download APK" href="/api/download" />
                     <a
                         className="group relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[15px] border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.08] motion-reduce:transform-none motion-reduce:transition-none"
                         href="#guides"
