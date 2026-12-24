@@ -45,8 +45,18 @@ details[open] > .mobile-menu-panel {
   animation: comparison-timeline-flow 3.2s ease-in-out infinite;
 }
 
+@keyframes rainbow {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+
+.animate-rainbow {
+  animation: rainbow 3s infinite linear;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .comparison-timeline-glow { animation: none; }
+  .comparison-timeline-glow,
+  .animate-rainbow { animation: none; }
 }
 
 @theme inline {

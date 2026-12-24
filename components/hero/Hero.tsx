@@ -1,7 +1,7 @@
 import Button from "@/components/Button";
 import ParticleRays from "@/components/ParticleRays";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 export default function Hero() {
     return (
@@ -45,14 +45,12 @@ export default function Hero() {
                     <Button label="Download APK" href="https://github.com/dipesht16/Rift/releases/tag/v2.1.3" />
                     <a
                         className="group relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-[15px] border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/[0.08] motion-reduce:transform-none motion-reduce:transition-none"
-                        href="https://github.com/dipesht16/Rift"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Star Rift on GitHub"
+                        href="#guides"
+                        aria-label="Explore Rift features"
                     >
                         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:transition-none" />
-                        <span>Star on GitHub</span>
-                        <Star className="size-4 text-white/75 transition-transform duration-500 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" fill="currentColor" aria-hidden="true" />
+                        <span>Explore Features</span>
+                        <ArrowDown className="size-4 text-white/75 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-white motion-reduce:transition-none" aria-hidden="true" />
                     </a>
                 </div>
 

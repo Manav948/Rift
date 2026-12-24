@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Letstalk from "@/components/Letstalk";
+import StarGithub from "@/components/hero/StarGithub";
 
 const sectionLinks = [
   { label: "Home", href: "#home" },
@@ -48,6 +48,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+          <StarGithub compactOnMobile />
           <details className="group relative xl:hidden">
             <summary
               aria-label="Toggle navigation menu"
@@ -112,16 +113,15 @@ const Navbar = () => {
                 ))}
               </div>
               <a
-                href="mailto:hello@rift.dev"
+                href="https://github.com/dipesht16/Rift"
+                target="_blank"
+                rel="noreferrer"
                 className="mt-auto inline-flex w-fit items-center gap-2 pt-8 text-sm font-medium text-white/80 transition-colors duration-300 hover:text-white"
               >
-                Let&apos;s talk <span aria-hidden="true">↗</span>
+                View on GitHub <span aria-hidden="true">↗</span>
               </a>
             </div>
           </details>
-          <div className="hidden xl:block">
-            <Letstalk />
-          </div>
         </div>
       </nav>
     </header>
