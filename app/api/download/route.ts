@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
 const LATEST_RELEASE_API = "https://api.github.com/repos/dipesht16/Rift/releases/latest";
-const FALLBACK_UNIVERSAL_APK =
-  "https://github.com/dipesht16/Rift/releases/download/v2.1.5/Rift-v2.1.5-universal.apk";
+const LATEST_RELEASE_PAGE = "https://github.com/dipesht16/Rift/releases/latest";
 
 type GitHubAsset = {
   name?: string;
@@ -16,8 +15,11 @@ type GitHubRelease = {
 export async function GET() {
   try {
     const response = await fetch(LATEST_RELEASE_API, {
-      headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 },
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "rift-website",
+      },
+      next: { revalidate: 300 },
     });
 
     if (response.ok) {
@@ -42,9 +44,8 @@ export async function GET() {
       }
     }
   } catch {
-    // Fall through to latest known universal APK
+    // Fall back to the version-less latest release page if GitHub API is unavailable
   }
 
-  return NextResponse.redirect(FALLBACK_UNIVERSAL_APK, 302);
+  return NextResponse.redirect(LATEST_RELEASE_PAGE, 302);
 }
-
