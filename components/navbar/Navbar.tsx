@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import StarGithub from "@/components/hero/StarGithub";
+import LiveDownloads from "@/components/navbar/LiveDownloads";
 
 const sectionLinks = [
   { label: "Home", href: "#home" },
@@ -48,6 +49,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+          <LiveDownloads />
           <StarGithub compactOnMobile />
           <details className="group relative xl:hidden">
             <summary
