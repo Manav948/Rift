@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import TypographyPanel from "@/components/TypographyPanel";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -374,16 +375,10 @@ export default function Features() {
                             </p>
                         </div>
 
-                        {/* Right Emerald Preview Panel */}
+                        {/* Right Preview Panel */}
                         <div className="feature-phone-stage relative min-h-80 overflow-hidden sm:min-h-85">
-                            <div className="absolute left-[4%] top-1/2 aspect-square w-[48%] -translate-y-1/2">
-                                <Image
-                                    src="/feature.png"
-                                    alt="Wallpaper customization controls"
-                                    fill
-                                    sizes="(max-width: 768px) 25vw, 220px"
-                                    className="object-contain"
-                                />
+                            <div className="absolute left-[3%] top-1/2 w-[54%] max-w-[270px] -translate-y-1/2">
+                                <TypographyPanel tilted className="scale-[0.82] origin-left sm:scale-[0.88] lg:scale-[0.82]" />
                             </div>
                             <Image
                                 src="/feature-mobile.png"

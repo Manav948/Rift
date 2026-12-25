@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import TypographyPanel from "@/components/TypographyPanel";
 
 const steps = [
     {
@@ -65,13 +66,19 @@ export default function HowItWorks() {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-4">
                     {steps.map(({ title, description, image, imageAlt }, index) => (
                         <article data-card-index={index} key={title} className={`group relative isolate min-h-[420px] overflow-hidden rounded-[18px] bg-black sm:min-h-[500px] ${index === 0 ? "md:col-start-1" : index === 1 ? "md:col-start-3" : "md:col-start-5"}`}>
-                            <Image
-                                src={image}
-                                alt={imageAlt}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 33vw"
-                                className="z-0 object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-                            />
+                            {index === 1 ? (
+                                <div className="absolute inset-0 z-0 flex items-center justify-center p-4 pb-24 transition-transform duration-700 group-hover:scale-[1.03]">
+                                    <TypographyPanel tilted className="max-w-[310px]" />
+                                </div>
+                            ) : (
+                                <Image
+                                    src={image}
+                                    alt={imageAlt}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    className="z-0 object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                                />
+                            )}
                             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black" aria-hidden="true" />
                             <div
                                 className={`absolute inset-x-0 bottom-0 z-20 p-5 transition-[transform,opacity] duration-500 ease-out sm:p-6 motion-reduce:translate-y-0 motion-reduce:opacity-100 ${visibleCards.includes(index) ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"} group-hover:!delay-0 group-hover:translate-y-3 group-hover:opacity-0`}
