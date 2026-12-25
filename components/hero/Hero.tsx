@@ -54,17 +54,6 @@ export default function Hero() {
                     </a>
                 </div>
 
-                <p
-                    id="hero-details"
-                    className="mt-10 text-center font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400 sm:mt-14 sm:text-xs sm:tracking-[0.2em]"
-                >
-                    <span className="text-cyan-300">30,0000+ downloads</span>
-                    <span className="mx-2 text-slate-600">·</span>
-                    Zero ads
-                    <span className="mx-2 text-slate-600">·</span>
-                    100% open source
-                </p>
-
                 <div className="relative mt-8 w-full max-w-[920px] sm:mt-12 lg:mt-14">
                     <div className="pointer-events-none absolute inset-x-[12%] top-[18%] -z-10 h-1/2 rounded-full bg-cyan-400/10 blur-[90px]" />
                     <Image

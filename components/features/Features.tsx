@@ -17,7 +17,7 @@ const middleCards = [
         bannerSubtitle: "Smooth dynamic motion that pauses when idle or in battery saver.",
         bannerSubtitleClass: "text-white/75",
         watermark: "",
-        showPhonePeek: false,
+        showPhonePeek: true,
         pills: null,
         eyebrow: "03 · BATTERY-SAFE LIVE MOTION",
         title: "Motion without compromise.",
@@ -320,14 +320,7 @@ export default function Features() {
                                     )}
                                 </div>
 
-                                {card.showPhonePeek && card.phonePeekVariant === "center" && (
-                                    <div
-                                        aria-hidden="true"
-                                        className="pointer-events-none absolute -bottom-3 right-6 h-5 w-32 rounded-t-[10px] bg-[#0a0b0f] shadow-md transition-transform duration-500 group-hover:-translate-y-0.5"
-                                    />
-                                )}
-
-                                {card.showPhonePeek && card.phonePeekVariant === "right" && (
+                                {card.showPhonePeek && (
                                     <div
                                         aria-hidden="true"
                                         className="pointer-events-none absolute -bottom-3 right-5 flex h-6 w-28 items-start justify-end rounded-t-[12px] border-t border-white/15 bg-[#0a0b0f] px-3 pt-1.5 shadow-md transition-transform duration-500 group-hover:-translate-y-0.5"
