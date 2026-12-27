@@ -195,15 +195,15 @@ export default function TypographyPanel({
           aria-checked={gradientOn}
           aria-label="Toggle clock gradient"
           onClick={() => setGradientOn((prev) => !prev)}
-          className={`relative h-5 w-9 shrink-0 cursor-pointer rounded-full border transition-colors duration-200 ${
+          className={`relative flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border p-0.5 transition-colors duration-200 ${
             gradientOn
               ? "border-[#facc15]/50 bg-[#b38200]"
               : "border-white/15 bg-[#2a2b2f]"
           }`}
         >
           <span
-            className={`absolute top-0.5 size-3.5 rounded-full bg-white shadow transition-transform duration-200 ${
-              gradientOn ? "translate-x-[18px]" : "translate-x-0.5"
+            className={`size-3.5 rounded-full bg-white shadow transition-transform duration-200 ease-out ${
+              gradientOn ? "translate-x-4" : "translate-x-0"
             }`}
           />
         </button>
