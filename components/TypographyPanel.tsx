@@ -14,9 +14,9 @@ type FontCard = {
 };
 
 const fontCards: FontCard[] = [
-  { id: "bold", labelClass: "font-sans font-extrabold tracking-wide text-[#ffe047]", text: "12 : 30" },
-  { id: "serif", labelClass: "font-serif font-bold tracking-[0.06em] text-white", text: "12 : 30" },
-  { id: "clean", labelClass: "font-sans font-bold tracking-[0.04em] text-white", text: "12 : 30" },
+  { id: "bold", labelClass: "font-sans font-extrabold tracking-tight text-[#ffe047]", text: "12:30" },
+  { id: "serif", labelClass: "font-serif font-bold tracking-[0.02em] text-white", text: "12:30" },
+  { id: "clean", labelClass: "font-sans font-bold tracking-[0.01em] text-white", text: "12:30" },
 ];
 
 type TypographyPanelProps = {
@@ -44,7 +44,7 @@ export default function TypographyPanel({
 
   return (
     <div
-      className={`relative w-full max-w-[340px] select-none overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-b from-[#17181a] via-[#101113] to-[#0c0d0e] p-3 text-white shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] ${tilted ? "-rotate-[2.5deg]" : ""} ${className}`.trim()}
+      className={`relative w-full max-w-[330px] select-none overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-b from-[#17181a] via-[#101113] to-[#0c0d0e] p-3 text-white shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] ${tilted ? "sm:-rotate-[2.5deg]" : ""} ${className}`.trim()}
     >
       {/* Top subtle glare highlight */}
       <div
@@ -54,7 +54,7 @@ export default function TypographyPanel({
 
       {/* Row 1: Tabs + Reset */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-1 items-center justify-between gap-1">
+        <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-hidden">
           {tabs.map((tab) => {
             const isActive = activeTab === tab;
             return (
@@ -62,7 +62,7 @@ export default function TypographyPanel({
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`cursor-pointer rounded-full px-3 py-1.5 text-[10.5px] font-semibold leading-none transition-all duration-200 ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold leading-none transition-all duration-200 ${
                   isActive
                     ? "border border-white/20 bg-gradient-to-b from-[#343538] to-[#232427] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
                     : "border border-transparent text-white/70 hover:text-white"
@@ -132,7 +132,7 @@ export default function TypographyPanel({
               key={card.id}
               type="button"
               onClick={() => setActiveFont(card.id)}
-              className={`relative flex h-[54px] cursor-pointer items-center justify-center rounded-[12px] border px-2 transition-all duration-200 ${
+              className={`relative flex h-[54px] cursor-pointer items-center justify-center overflow-hidden rounded-[12px] border px-1.5 transition-all duration-200 ${
                 isActive
                   ? "border-[#facc15]/60 bg-gradient-to-br from-[#c99600] via-[#916400] to-[#5e3f00] shadow-[0_6px_18px_rgba(202,138,4,0.28),inset_0_1px_0_rgba(255,232,120,0.35)]"
                   : "border-white/15 bg-gradient-to-b from-[#17171a] to-[#0d0d0f] hover:border-white/30"
@@ -144,7 +144,7 @@ export default function TypographyPanel({
                   isActive ? "text-[#ffe87a]/70" : "text-white/45"
                 }`}
               />
-              <span className={`text-[14px] leading-none tabular-nums sm:text-[15px] ${card.labelClass}`}>
+              <span className={`whitespace-nowrap text-[14px] leading-none tabular-nums ${card.labelClass}`}>
                 {card.text}
               </span>
             </button>
@@ -154,7 +154,9 @@ export default function TypographyPanel({
 
       {/* Row 4: Font Color */}
       <div className="mt-3.5 flex items-center justify-between gap-2">
-        <span className="text-[10.5px] font-semibold text-white">Font Color</span>
+        <span className="whitespace-nowrap text-[10.5px] font-semibold text-white">
+          Font Color
+        </span>
         <div className="flex items-center gap-2">
           <span
             aria-label="Current font color white"
@@ -162,7 +164,7 @@ export default function TypographyPanel({
           />
           <button
             type="button"
-            className="inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 text-[9.5px] font-medium text-white/90 transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+            className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-2.5 text-[9.5px] font-medium text-white/90 transition-colors hover:border-white/30 hover:bg-white/[0.08]"
           >
             <Pencil className="size-2.5" aria-hidden="true" />
             Edit
@@ -170,7 +172,7 @@ export default function TypographyPanel({
           <button
             type="button"
             aria-label="Reset font color"
-            className="flex size-5.5 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:text-white"
+            className="flex size-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:text-white"
           >
             <RotateCcw className="size-2.5" aria-hidden="true" />
           </button>
@@ -180,7 +182,7 @@ export default function TypographyPanel({
       {/* Row 5: Clock Gradient Toggle */}
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10.5px] font-semibold leading-tight text-white">
+          <p className="whitespace-nowrap text-[10.5px] font-semibold leading-tight text-white">
             Clock Gradient
           </p>
           <p className="mt-0.5 truncate text-[8.5px] text-white/45">
@@ -210,18 +212,20 @@ export default function TypographyPanel({
       {/* Row 6: Clock Style */}
       <div className="mt-3 border-t border-white/[0.08] pt-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[10.5px] font-semibold text-white">Clock Style</span>
+          <span className="whitespace-nowrap text-[10.5px] font-semibold text-white">
+            Clock Style
+          </span>
           <button
             type="button"
             onClick={() => setActiveStyle("12:30")}
             aria-label="Reset clock style"
-            className="flex size-5.5 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:text-white"
+            className="flex size-5.5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:text-white"
           >
             <RotateCcw className="size-2.5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-2 grid grid-cols-5 gap-1.5">
+        <div className="mt-2 grid grid-cols-5 gap-1">
           {clockStyles.map((style) => {
             const isActive = activeStyle === style;
             return (
@@ -229,7 +233,7 @@ export default function TypographyPanel({
                 key={style}
                 type="button"
                 onClick={() => setActiveStyle(style)}
-                className={`h-6 cursor-pointer rounded-full border text-[9px] font-semibold leading-none tabular-nums transition-colors ${
+                className={`flex h-6 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border px-1 text-[8.5px] font-semibold leading-none tabular-nums transition-colors ${
                   isActive
                     ? "border-[#facc15]/55 bg-gradient-to-b from-[#c99600] to-[#714c00] text-[#ffe87a] shadow-[inset_0_1px_0_rgba(255,232,120,0.3)]"
                     : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/30 hover:text-white"
@@ -244,4 +248,3 @@ export default function TypographyPanel({
     </div>
   );
 }
-

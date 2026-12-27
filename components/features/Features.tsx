@@ -369,17 +369,17 @@ export default function Features() {
                         </div>
 
                         {/* Right Preview Panel */}
-                        <div className="feature-phone-stage relative min-h-80 overflow-hidden sm:min-h-85">
-                            <div className="absolute left-[3%] top-1/2 w-[54%] max-w-[270px] -translate-y-1/2">
-                                <TypographyPanel tilted className="scale-[0.82] origin-left sm:scale-[0.88] lg:scale-[0.82]" />
+                        <div className="feature-phone-stage relative flex flex-col items-center justify-center gap-6 overflow-hidden px-4 pb-8 pt-2 sm:min-h-85 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-6 md:min-h-80 md:px-4">
+                            <div className="mx-auto flex w-full max-w-[292px] justify-center sm:mx-0 sm:w-[56%] sm:max-w-[300px]">
+                                <TypographyPanel tilted className="w-full sm:origin-left sm:scale-[0.9] lg:scale-[0.86]" />
                             </div>
                             <Image
                                 src="/feature-mobile.png"
                                 alt="Phone displaying a depth wallpaper with a sports car and glass clock"
                                 width={406}
                                 height={659}
-                                sizes="(max-width: 768px) 40vw, 230px"
-                                className="feature-phone absolute bottom-[3%] right-[5%] h-[94%] w-auto max-w-[44%] object-contain"
+                                sizes="(max-width: 640px) 62vw, (max-width: 768px) 38vw, 230px"
+                                className="feature-phone mx-auto h-auto w-[62%] max-w-[215px] shrink-0 object-contain sm:mx-0 sm:h-[94%] sm:w-auto sm:max-w-[42%]"
                             />
                         </div>
                     </article>
