@@ -46,12 +46,12 @@ export default function LiveDownloads() {
         className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:hidden"
       />
 
-      {/* Inverted LIVE badge (white bg / black text -> flips on hover to black bg / white text) */}
-      <span className="relative z-10 hidden items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.08em] text-black transition-colors duration-300 group-hover:bg-black group-hover:text-white sm:inline-flex">
-        <span
-          aria-hidden="true"
-          className="size-1.5 animate-pulse rounded-full bg-black transition-colors duration-300 group-hover:bg-white"
-        />
+      {/* Inverted LIVE badge with animated green live-ping dot */}
+      <span className="relative z-10 hidden items-center gap-1.5 rounded bg-white px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.08em] text-black transition-colors duration-300 group-hover:bg-black group-hover:text-white sm:inline-flex">
+        <span aria-hidden="true" className="relative flex size-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+        </span>
         Live
       </span>
 
