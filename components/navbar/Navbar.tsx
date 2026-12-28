@@ -29,11 +29,11 @@ const Navbar = () => {
         >
           <Image
             src="/logo.png"
-            width={40}
-            height={40}
+            width={56}
+            height={56}
             alt=""
             priority
-            className="h-7 w-7 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(91,102,255,0.4)] sm:h-8 sm:w-8"
+            className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_16px_rgba(91,102,255,0.48)] sm:h-10 sm:w-10"
           />
           <span className="bg-linear-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-sm font-bold leading-none tracking-[0.12em] text-transparent sm:text-lg">
             RIFT
@@ -87,10 +87,10 @@ const Navbar = () => {
                 >
                   <Image
                     src="/logo.png"
-                    width={40}
-                    height={40}
+                    width={56}
+                    height={56}
                     alt=""
-                    className="h-8 w-8 object-contain drop-shadow-[0_0_14px_rgba(91,102,255,0.4)]"
+                    className="h-10 w-10 object-contain drop-shadow-[0_0_16px_rgba(91,102,255,0.48)]"
                   />
                   <span className="bg-linear-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-base font-bold tracking-[0.12em] text-transparent">
                     RIFT
