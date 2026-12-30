@@ -72,9 +72,6 @@ export default function Privacy() {
         <section ref={sectionRef} id="privacy" className="overflow-hidden bg-black px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12">
             <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.5fr)] lg:items-center lg:gap-16">
                 <div className="max-w-lg">
-                    <p data-privacy-eyebrow className="mb-4 text-[10px] font-bold uppercase tracking-[0.12em] text-white/60">
-                        Light on resources. Private by design.
-                    </p>
                     <h2 data-privacy-heading className="text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.98] tracking-[-0.055em]">
                         Your creativity stays yours.
                     </h2>

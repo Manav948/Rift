@@ -53,9 +53,6 @@ export default function HowItWorks() {
         <section ref={sectionRef} id="how-it-works" className="bg-black px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12">
             <div className="mx-auto max-w-6xl">
                 <div className="mb-8 max-w-md sm:mb-10">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-white">
-                        Create something different
-                    </p>
                     <h2 className="mt-2.5 text-[2rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[2.6rem]">
                         From photo to
                         <br />
