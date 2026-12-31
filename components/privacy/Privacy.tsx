@@ -16,11 +16,11 @@ const principles = [
     },
     {
         title: "100% local processing",
-        description: "Your photos, AI cutouts, and custom stickers stay on your device.",
+        description: "Your photos, AI cutouts, and custom stickers stay securely on your device. Nothing is uploaded or processed on external servers.",
     },
     {
         title: "Zero tracking",
-        description: "No accounts required. No tracking. No unnecessary data collection.",
+        description: "No accounts required, no tracking scripts, and no unnecessary data collection. Your activity stays private and under your control.",
     },
     {
         title: "Open source",
@@ -79,13 +79,13 @@ export default function Privacy() {
                         Make your screen personal while keeping your photos, edits, and choices on your device.
                     </p>
                     <div data-privacy-button className="mt-7">
-                        <Button/>
+                        <Button />
                     </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                     {principles.map((principle) => (
-                        <div data-privacy-card key={principle.title}>
+                        <div data-privacy-card key={principle.title} className="h-full">
                             <Card {...principle} />
                         </div>
                     ))}

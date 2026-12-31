@@ -14,7 +14,7 @@ export default function ComparisonSlider({ beforeSrc, afterSrc, beforeAlt, after
     const [position, setPosition] = useState(50);
 
     return (
-        <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded-3xl bg-black shadow-[0_30px_90px_rgba(0,0,0,0.42)] ring-1 ring-white/[0.06]">
+        <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden  bg-black shadow-[0_30px_90px_rgba(0,0,0,0.42)]">
             <div className="absolute inset-y-[4%] left-1/2 aspect-[9/19] h-[92%] max-h-[490px] -translate-x-1/2 rounded-[32px] bg-black p-[5px] shadow-[0_18px_55px_rgba(0,0,0,0.55)] ring-1 ring-white/20 sm:inset-y-[3%] sm:h-[94%] sm:rounded-[38px]">
                 <div className="relative h-full w-full overflow-hidden rounded-[27px] bg-[#0b0c10] sm:rounded-[33px]">
                     <Image src={afterSrc} alt={afterAlt} fill sizes="(max-width: 640px) 60vw, 300px" className="object-cover" />
